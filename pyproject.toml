@@ -1,0 +1,38 @@
+[project]
+name = "SIREN-LST-Thermal-Sharpening"
+version = "0.1.0"
+description = "A SIREN implementation for the thermal sharpening of land surface temperature over the urban heat island of Rome."
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pydantic==2.14.4",
+    "rasterio==1.5.2",
+    "requests==2.34.2",
+    "scipy==1.18.1",
+    "torch==2.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.6",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "LOG", "BLE"]
+ignore = ["UP006", "UP007", "UP035", "UP042", "UP045", "LOG014", "BLE001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]

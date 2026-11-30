@@ -1,0 +1,91 @@
+[source]
+stac_url = "https://planetarycomputer.microsoft.com/api/stac/v1"
+token_url = "https://planetarycomputer.microsoft.com/api/sas/v1/token"
+timeout_seconds = 60.0
+landsat_collection = "landsat-c2-l2"
+landsat_item = "LC08_L2SP_191031_20250712_02_T1"
+temperature_asset = "lwir11"
+quality_asset = "qa_pixel"
+red_asset = "red"
+near_infrared_asset = "nir08"
+shortwave_infrared_asset = "swir16"
+land_cover_collection = "esa-worldcover"
+land_cover_items = ["ESA_WorldCover_10m_2021_v200_N39E012", "ESA_WorldCover_10m_2021_v200_N42E012"]
+land_cover_asset = "map"
+
+[scene]
+name = "Rome"
+center_latitude = 41.8902
+center_longitude = 12.4922
+fine_pixels = 960
+fine_resolution_m = 30.0
+reference_block = 3
+quality_masked_bits = [0, 1, 2, 3, 4]
+minimum_valid_share = 0.95
+kelvin_offset = 273.15
+
+[experiment]
+scale_factors = [8]
+methods = ["BICUBIC", "TSHARP", "SIREN", "SIREN_SQUARED"]
+
+[tsharp]
+cover_exponent = 0.625
+lower_quantile = 0.02
+upper_quantile = 0.98
+
+[siren]
+hidden_features = 128
+hidden_layers = 3
+omega = 30.0
+covariate_hidden_features = 32
+covariate_hidden_layers = 2
+learning_rate = 0.0005
+minimum_learning_rate = 0.00001
+training_steps = 2500
+points_per_step = 36864
+inference_chunk = 65536
+covariate_lower_quantile = 0.01
+covariate_upper_quantile = 0.99
+threads = 2
+reuse_checkpoints = true
+checkpoint_suffix = ".pth"
+
+[winner]
+maximum_first_scale = 50.0
+first_rate = 5.0
+second_slope = 0.4
+
+[evaluation]
+built_up_classes = [50]
+vegetated_classes = [10, 20, 30, 40]
+class_share = 0.67
+hotspot_share = 0.10
+coherence_threshold = 0.5
+
+[report]
+title = "Thermal Sharpening of the Urban Heat Island of Rome With Sinusoidal Neural Fields"
+comparison_name = "rome_lst_thermal_sharpening.png"
+results_name = "thermal_sharpening_metrics.csv"
+figure_scale_factor = 8
+comparison_methods = ["BICUBIC", "TSHARP", "SIREN", "SIREN_SQUARED"]
+figure_dpi = 400
+zoom_half_width_m = 7200.0
+figure_width = 12.8
+figure_height = 6.7
+
+[fonts]
+base_url = "https://raw.githubusercontent.com/IBM/plex"
+commit = "bc6a7e4b37634eb79785d59781893db63ee3edcb"
+family = "IBM Plex Sans"
+files = ["packages/plex-sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf", "packages/plex-sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf"]
+
+[style]
+surface = "#ffffff"
+text_primary = "#1a1a1a"
+text_secondary = "#5a5a5a"
+frame = "#9a9a9a"
+temperature_colormap = "YlOrRd"
+method_labels = ["Bicubic", "TsHARP", "SIREN", "SIREN²"]
+
+[study]
+seed = 42
