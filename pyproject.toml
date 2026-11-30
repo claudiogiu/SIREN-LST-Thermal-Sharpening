@@ -1,7 +1,7 @@
 [project]
 name = "SIREN-LST-Thermal-Sharpening"
 version = "0.1.0"
-description = "A SIREN implementation for the thermal sharpening of land surface temperature over the urban heat island of Rome."
+description = "A Sinusoidal Representation Network implementation for the thermal sharpening of land surface temperature over urban heat islands."
 requires-python = ">=3.12"
 dependencies = [
     "matplotlib==3.11.2",
